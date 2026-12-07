@@ -207,3 +207,28 @@ footer p {
     max-width: 300px;
     border-radius: 8px;
 }
+
+.search-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.search-bar input,
+.search-bar select,
+.search-bar button {
+    padding: 0.4rem 0.6rem;
+    border-radius: 6px;
+}
+
+.search-bar .field {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.search-bar {
+    column-gap: 1.2rem;
+}

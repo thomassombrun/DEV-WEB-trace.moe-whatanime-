@@ -13,10 +13,46 @@
         <h1>Collection</h1>
 
         <form action="/collection" method="get" class="search-bar">
-            <label for="q">Rechercher un titre ou un studio</label>
-            <input type="search" id="q" name="q" value="{{.Query}}" placeholder="ex : Naruto, Pierrot…">
-            <button type="submit">Rechercher</button>
-        </form>
+    <div class="field">
+        <label for="q">Rechercher un titre ou un studio</label>
+        <input type="search" id="q" name="q" value="{{.Query}}" placeholder="ex : Naruto, Pierrot…">
+    </div>
+
+    <div class="field">
+        <label for="genre">Genre</label>
+        <select id="genre" name="genre">
+            <option value="">Tous</option>
+            {{range .Options.Genres}}
+            <option value="{{.}}" {{if eq . $.Filters.Genre}}selected{{end}}>{{.}}</option>
+            {{end}}
+        </select>
+    </div>
+
+    <div class="field">
+        <label for="format">Format</label>
+        <select id="format" name="format">
+            <option value="">Tous</option>
+            {{range .Options.Formats}}
+            <option value="{{.}}" {{if eq . $.Filters.Format}}selected{{end}}>{{.}}</option>
+            {{end}}
+        </select>
+    </div>
+
+    <div class="field">
+        <label for="year">Année</label>
+        <select id="year" name="year">
+            <option value="">Toutes</option>
+            {{range .Options.Years}}
+            <option value="{{.}}" {{if eq . $.Filters.Year}}selected{{end}}>{{.}}</option>
+            {{end}}
+        </select>
+    </div>
+
+    <div class="field">
+        <button type="submit">Appliquer</button>
+        <a href="/collection">Réinitialiser</a>
+    </div>
+    </form>
 
         {{if .Error}}
             <p class="error">{{.Error}}</p>
@@ -24,7 +60,7 @@
             {{if .Animes}}
                 <p>{{len .Animes}} animes</p>
             {{else}}
-                <p>Aucun anime ne correspond à « {{.Query}} ».</p>
+                <p>Aucun anime ne correspond à ta recherche et à tes filtres.</p>
             {{end}}
 
             <div class="cards">
