@@ -1,42 +1,78 @@
 body {
     box-sizing: border-box;
-    max-width: 56rem;
-    margin: 0 auto;
-    padding: 1.5rem 1rem;
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+    margin: 0;
     background: #f3f4f6;
     color: #24292f;
     font-family: system-ui, sans-serif;
-    line-height: 1.5;
+    line-height: 1.6;
+}
+
+header,
+footer {
+    padding-block: 0.625rem;
+    background: #193653;
+}
+
+nav,
+main,
+footer p {
+    width: min(54rem, calc(100% - 2rem));
+    margin-inline: auto;
 }
 
 nav {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 0.5rem;
 }
 
-nav a {
-    padding: 0.625rem 0.875rem;
+nav a,
+.primary-action,
+button,
+input::file-selector-button {
+    padding: 0.5rem 0.875rem;
     border: 1px solid #d5d9de;
     border-radius: 6px;
     background: #fff;
     color: #24292f;
+    font: inherit;
     font-weight: 600;
+    line-height: 1.4;
+    cursor: pointer;
+}
+
+nav a,
+.primary-action {
     text-decoration: none;
 }
 
-nav a:hover {
+.primary-action {
+    display: inline-block;
+}
+
+nav a:hover,
+button:hover,
+input::file-selector-button:hover {
     border-color: #9ab5d2;
     background: #e8f0fa;
 }
 
-nav a:focus-visible {
+:is(a, button, input):focus-visible {
     outline: 2px solid #235a96;
     outline-offset: 2px;
 }
 
+nav a:focus-visible {
+    outline-color: #fff;
+}
+
 main {
-    margin-block: 2rem;
+    flex: 1;
+    margin-block: 2rem 3rem;
     overflow-wrap: anywhere;
 }
 
@@ -45,15 +81,70 @@ h1 {
     line-height: 1.2;
 }
 
+main p {
+    max-width: 65ch;
+}
+
+.home {
+    text-align: center;
+}
+
+.home p {
+    margin-inline: auto;
+}
+
+form[enctype="multipart/form-data"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+label[for="image"] {
+    flex-basis: 100%;
+    font-weight: 600;
+}
+
+input[type="file"] {
+    max-width: 100%;
+    font: inherit;
+}
+
+input::file-selector-button {
+    margin-inline-end: 0.5rem;
+}
+
+.primary-action,
+form[enctype="multipart/form-data"] button {
+    border-color: #235a96;
+    background: #235a96;
+    color: #fff;
+}
+
+.primary-action:hover,
+form[enctype="multipart/form-data"] button:hover {
+    background: #194879;
+}
+
+main li + li {
+    margin-top: 0.5rem;
+}
+
 footer {
-    border-top: 1px solid #d5d9de;
-    color: #505963;
+    color: #fff;
+    font-size: 0.875rem;
+    text-align: center;
+}
+
+footer p {
+    margin-block: 0;
 }
 
 .image-comparison {
     display: flex;
     flex-wrap: wrap;
     gap: 1rem;
+    margin-block: 1rem;
 }
 
 .image-comparison figure {
@@ -67,4 +158,11 @@ footer {
     display: block;
     width: 100%;
     height: auto;
+    border-radius: 6px;
+}
+
+.image-comparison figcaption {
+    margin-top: 0.375rem;
+    color: #505963;
+    font-size: 0.875rem;
 }

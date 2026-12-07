@@ -3,20 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Accueil - trace.moe</title>
+    <title>Accueil - DataDex</title>
     <link rel="stylesheet" href="/static/css/style.css">
 </head>
 <body>
     {{template "header" .}}
 
-    <main>
-        <h1>Bienvenue</h1>
-        <p>Page d'accueil en construction.</p>
+    <main class="home">
+        <h1>DataDex</h1>
+        <p>Retrouve un anime à partir d’une capture d’écran.</p>
+        <p><a class="primary-action" href="/search">Rechercher un anime</a></p>
+        <p><a href="/favorites">Voir mes favoris</a></p>
         {{if .Error}}
-        <p class="error">{{.Error}}</p>
-    {{else}}
-        <p>Recherches utilisées : {{.Quota.QuotaUsed}} / {{.Quota.Quota}}</p>
-    {{end}}
+            <p class="error">{{.Error}}</p>
+        {{else}}
+            <p><small>Recherches utilisées : {{.Quota.QuotaUsed}} / {{.Quota.Quota}}</small></p>
+        {{end}}
     </main>
 
     {{template "footer" .}}
