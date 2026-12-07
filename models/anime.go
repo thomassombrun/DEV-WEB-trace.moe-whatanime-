@@ -54,3 +54,13 @@ type StudioEdge struct {
 type Studio struct {
 	Name string `json:"name"`
 }
+
+func (a Anime) DisplayTitle() string {
+	if a.Title.English != "" {
+		return a.Title.English
+	}
+	if a.Title.Romaji != "" {
+		return a.Title.Romaji
+	}
+	return a.Title.Native
+}
