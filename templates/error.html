@@ -3,14 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Erreur - trace.moe</title>
+    <title>Page introuvable - DataDex</title>
     <link rel="stylesheet" href="/static/css/style.css">
 </head>
-<body>
+<body class="page-error">
     {{template "header" .}}
 
-    <main>
-        <h1>Erreur</h1>
+    <main class="game-over">
+        <h1 class="game-over-title">迷子</h1>
+        <p class="game-over-code">ERREUR 404</p>
+        <p>Cette page n’existe pas. Tu t’es égaré dans les allées du jardin…</p>
+
+        <div class="continue">
+            <p>Retrouver le chemin</p>
+            <a class="btn btn-primary" href="/">Retour à l’accueil</a>
+            <a class="btn" href="/collection">Collection</a>
+        </div>
     </main>
 
     {{template "footer" .}}

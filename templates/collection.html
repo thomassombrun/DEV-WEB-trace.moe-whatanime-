@@ -3,17 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Collection - trace.moe</title>
+    <title>Collection - DataDex</title>
     <link rel="stylesheet" href="/static/css/style.css">
 </head>
-<body>
+<body class="page-collection">
     {{template "header" .}}
 
     <main>
-        <h1>Collection</h1>
+        <div class="page-head">
+            <p class="kicker">コレクション</p>
+            <h1>Collection</h1>
+            <p class="subtitle">Promène-toi dans l’allée des animes. La couleur du contour au survol indique le format : <strong style="color: var(--lavender)">série TV</strong>, <strong style="color: var(--pink-deep)">OVA / ONA / spécial</strong>, <strong style="color: #c9963a">film</strong>.</p>
+        </div>
 
-        <form action="/collection" method="get" class="search-bar">
-            <div class="field">
+        <form action="/collection" method="get" class="search-bar panel">
+            <div class="field field-search">
                 <label for="q">Rechercher un titre ou un studio</label>
                 <input type="search" id="q" name="q" value="{{.Query}}" placeholder="ex : Naruto, Pierrot…">
             </div>
@@ -57,8 +61,8 @@
                 </select>
             </div>
 
-            <div class="field">
-                <button type="submit">Appliquer</button>
+            <div class="field field-actions">
+                <button type="submit" class="btn-primary">Appliquer</button>
                 <a href="/collection">Réinitialiser</a>
             </div>
         </form>
@@ -67,38 +71,42 @@
             <p class="error">{{.Error}}</p>
         {{else}}
             {{if .Page.Total}}
-                <p>{{.Page.Total}} animes · page {{.Page.Current}} / {{.Page.TotalPages}}</p>
+                <p class="result-count"><strong>{{.Page.Total}}</strong> animes trouvés · page {{.Page.Current}} / {{.Page.TotalPages}}</p>
             {{else}}
-                <p>Aucun anime ne correspond à ta recherche et à tes filtres.</p>
+                <p class="alert alert-info">Aucun anime ne correspond à ta recherche et à tes filtres.</p>
             {{end}}
 
             <div class="cards">
-                {{range .Animes}}
-                <article class="card">
+                {{range $i, $anime := .Animes}}
+                <article class="card rarity-{{.Format}}" style="--i: {{$i}}">
                     <a href="/anime/{{.ID}}">
-                        <img src="{{.CoverImage.Medium}}" alt="Affiche de {{.DisplayTitle}}">
-                        <h2>{{.DisplayTitle}}</h2>
+                        <div class="card-cover">
+                            <img src="{{.CoverImage.Medium}}" alt="Affiche de {{.DisplayTitle}}" loading="lazy">
+                            {{if .Format}}<span class="card-badge">{{.Format}}</span>{{end}}
+                            {{if .SeasonYear}}<span class="card-year">{{.SeasonYear}}</span>{{end}}
+                        </div>
+                        <div class="card-body">
+                            <h2>{{.DisplayTitle}}</h2>
+                            <ul class="tags">
+                                {{range .Genres}}<li class="tag">{{.}}</li>{{end}}
+                            </ul>
+                        </div>
                     </a>
-                    <p>
-                        {{.Format}}
-                        {{if .SeasonYear}} · {{.SeasonYear}}{{end}}
-                    </p>
-                    <p>{{range $i, $genre := .Genres}}{{if $i}}, {{end}}{{$genre}}{{end}}</p>
                 </article>
                 {{end}}
             </div>
 
             {{if gt .Page.TotalPages 1}}
             <nav class="pagination" aria-label="Pagination">
-                {{if .PrevURL}}<a href="{{.PrevURL}}">← Précédent</a>{{end}}
+                {{if .PrevURL}}<a href="{{.PrevURL}}" aria-label="Page précédente">◀</a>{{end}}
                 {{range .PageLinks}}
                     {{if .Current}}
-                        <span class="current">{{.Number}}</span>
+                        <span class="current" aria-current="page">{{.Number}}</span>
                     {{else}}
                         <a href="{{.URL}}">{{.Number}}</a>
                     {{end}}
                 {{end}}
-                {{if .NextURL}}<a href="{{.NextURL}}">Suivant →</a>{{end}}
+                {{if .NextURL}}<a href="{{.NextURL}}" aria-label="Page suivante">▶</a>{{end}}
             </nav>
             {{end}}
         {{end}}

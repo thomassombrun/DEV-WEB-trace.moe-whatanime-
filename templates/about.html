@@ -6,15 +6,26 @@
     <title>À propos - DataDex</title>
     <link rel="stylesheet" href="/static/css/style.css">
 </head>
-<body>
+<body class="page-about">
     {{template "header" .}}
 
-    <main>
-        <h1>À propos de DataDex</h1>
-        <p>Tu as une capture d’écran d’un anime mais tu ne connais pas son titre ? DataDex utilise l’API trace.moe pour retrouver la scène qui lui ressemble le plus.</p>
-        <p>Envoie ta capture pour voir le titre proposé, l’épisode lorsqu’il est disponible et le moment où la scène apparaît. Tu peux comparer ta capture à l’aperçu trouvé et ajouter l’anime à tes favoris.</p>
-        <p>Le score de ressemblances indique à quel point les deux images se ressemblent. Vérifie les images pour voir le résultat.</p>
-        <p>Projet réalisé par Lucas Sallette et Thomas Sombrun.</p>
+    <main class="about">
+        <div class="page-head">
+            <p class="kicker">について</p>
+            <h1>À propos de DataDex</h1>
+        </div>
+
+        <section class="panel">
+            <h2 class="panel-title">Le projet</h2>
+            <p>Tu as une capture d’écran d’un anime mais tu ne connais pas son titre ? DataDex utilise l’API trace.moe pour retrouver la scène qui lui ressemble le plus.</p>
+            <p>Envoie ta capture pour voir le titre proposé, l’épisode lorsqu’il est disponible et le moment où la scène apparaît. Tu peux comparer ta capture à l’aperçu trouvé et ajouter l’anime à tes favoris.</p>
+            <p>Le score de ressemblance indique à quel point les deux images se ressemblent. Vérifie les images pour voir le résultat.</p>
+        </section>
+
+        <section class="panel">
+            <h2 class="panel-title">L’équipe</h2>
+            <p>Projet réalisé par Lucas Sallette et Thomas Sombrun.</p>
+        </section>
     </main>
 
     {{template "footer" .}}

@@ -3,48 +3,66 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Recherche - trace.moe</title>
+    <title>Recherche - DataDex</title>
     <link rel="stylesheet" href="/static/css/style.css">
 </head>
-<body>
+<body class="page-search">
     {{template "header" .}}
 
     <main>
-        <h1>Recherche</h1>
-        <form action="/search" method="post" enctype="multipart/form-data">
-            <label for="image">Choisir une capture d’écran</label>
+        <div class="page-head">
+            <p class="kicker">スキャナー</p>
+            <h1>Recherche par image</h1>
+            <p class="subtitle">Envoie une capture d’écran : le scanner retrouve l’anime, l’épisode et le moment de la scène.</p>
+        </div>
+
+        <form action="/search" method="post" enctype="multipart/form-data" class="scanner">
+            <span class="scanner-icon" aria-hidden="true"></span>
+            <label for="image">Choisis une capture d’écran (10 Mo max)</label>
             <input type="file" id="image" name="image" accept="image/*" required>
-            <button type="submit">Envoyer</button>
+            <button type="submit" class="btn-primary">Lancer la recherche</button>
         </form>
 
         {{if .Message}}
-        <p>{{.Message}}</p>
+        <p class="alert">{{.Message}}</p>
         {{end}}
 
         {{with .Result}}
-        <h2>{{.Title}}</h2>
-        {{if .Episode}}<p>Épisode {{.Episode}}</p>{{end}}
-        <p>Scène de {{printf "%.1f" .From}} s à {{printf "%.1f" .To}} s</p>
-        <p>Similarité {{printf "%.1f" .SimilarityPercent}} %</p>
-        <div class="image-comparison">
-            <figure>
-                <img src="data:{{$.ImageType}};base64,{{$.ImageBase64}}" alt="Capture envoyée">
-                <figcaption>Ta capture</figcaption>
-            </figure>
-            {{if .ImageURL}}
-            <figure>
-                <img src="{{.ImageURL}}" alt="Aperçu de la scène de {{.Title}}">
-                <figcaption>Aperçu trace.moe</figcaption>
-            </figure>
+        <section class="match panel" aria-labelledby="match-title">
+            <p class="match-banner">見つけた · TROUVÉ</p>
+            <h2 id="match-title">{{.Title}}</h2>
+            <ul class="match-meta">
+                {{if .Episode}}<li class="tag">Épisode {{.Episode}}</li>{{end}}
+                <li class="tag">Scène de {{printf "%.1f" .From}} s à {{printf "%.1f" .To}} s</li>
+            </ul>
+
+            <div class="similarity">
+                <label for="similarity">Similarité · {{printf "%.1f" .SimilarityPercent}} %</label>
+                <progress id="similarity" class="xp-bar" value="{{printf "%.1f" .SimilarityPercent}}" max="100">{{printf "%.1f" .SimilarityPercent}} %</progress>
+            </div>
+
+            <div class="image-comparison">
+                <figure>
+                    <img src="data:{{$.ImageType}};base64,{{$.ImageBase64}}" alt="Capture envoyée">
+                    <figcaption>Ta capture</figcaption>
+                </figure>
+                <span class="versus" aria-hidden="true">対</span>
+                {{if .ImageURL}}
+                <figure>
+                    <img src="{{.ImageURL}}" alt="Aperçu de la scène de {{.Title}}">
+                    <figcaption>Aperçu trace.moe</figcaption>
+                </figure>
+                {{end}}
+            </div>
+
+            {{if and (gt .AniListID 0) .Title}}
+            <form action="/favorites/add" method="post">
+                <input type="hidden" name="anilist_id" value="{{.AniListID}}">
+                <input type="hidden" name="title" value="{{.Title}}">
+                <button type="submit" class="btn-primary">✿ Ajouter aux favoris</button>
+            </form>
             {{end}}
-        </div>
-        {{if and (gt .AniListID 0) .Title}}
-        <form action="/favorites/add" method="post">
-            <input type="hidden" name="anilist_id" value="{{.AniListID}}">
-            <input type="hidden" name="title" value="{{.Title}}">
-            <button type="submit">Ajouter aux favoris</button>
-        </form>
-        {{end}}
+        </section>
         {{end}}
     </main>
 

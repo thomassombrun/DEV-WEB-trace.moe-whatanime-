@@ -6,30 +6,63 @@
     <title>Accueil - DataDex</title>
     <link rel="stylesheet" href="/static/css/style.css">
 </head>
-<body>
+<body class="page-home">
     {{template "header" .}}
 
     <main class="home">
-        <h1>DataDex</h1>
-        <p>Retrouve un anime à partir d’une capture d’écran.</p>
-        <p><a class="primary-action" href="/search">Rechercher un anime</a></p>
-        <p><a href="/favorites">Voir mes favoris</a></p>
-        {{if .Error}}
-            <p class="error">{{.Error}}</p>
-        {{else}}
-            <p><small>Recherches utilisées : {{.Quota.QuotaUsed}} / {{.Quota.Quota}}</small></p>
-        {{end}}
-        <section class="recent-searches" aria-labelledby="recent-searches-title">
-            <h2 id="recent-searches-title">Recherches récentes</h2>
-            {{if .RecentSearches}}
-            <ul>
-                {{range .RecentSearches}}
-                <li><strong>{{.Title}}</strong>{{if .Episode}} · Épisode {{.Episode}}{{end}} · Scène à {{.SceneTime}} s</li>
+        <section class="hero">
+            <div class="hero-content">
+                <p class="kicker">ようこそ · BIENVENUE</p>
+                <h1 class="hero-title">DATADEX</h1>
+                <p class="hero-sub">Une capture d’écran suffit : retrouve l’anime, l’épisode et la scène exacte. Explore la collection et garde tes coups de cœur en favoris.</p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="/search"><span aria-hidden="true">✿</span> Scanner une capture</a>
+                    <a class="btn" href="/collection">Explorer la collection</a>
+                </div>
+            </div>
+        </section>
+
+        <div class="hud">
+            <section class="panel" aria-labelledby="energy-title">
+                <h2 id="energy-title" class="panel-title">Énergie de recherche</h2>
+                {{if .Error}}
+                    <p class="error">{{.Error}}</p>
+                {{else}}
+                    <progress class="xp-bar" value="{{.Quota.QuotaUsed}}" max="{{.Quota.Quota}}">{{.Quota.QuotaUsed}} / {{.Quota.Quota}}</progress>
+                    <p class="xp-label"><strong>{{.Quota.QuotaUsed}}</strong> / {{.Quota.Quota}} recherches par image utilisées</p>
                 {{end}}
-            </ul>
-            {{else}}
-            <p>Tes résultats apparaîtront ici après ta première recherche réussie.</p>
-            {{end}}
+            </section>
+
+            <section class="panel quest-log" aria-labelledby="recent-searches-title">
+                <h2 id="recent-searches-title" class="panel-title">Recherches récentes</h2>
+                {{if .RecentSearches}}
+                <ul>
+                    {{range .RecentSearches}}
+                    <li><strong>{{.Title}}</strong>{{if .Episode}} · Épisode {{.Episode}}{{end}} · Scène à {{.SceneTime}} s</li>
+                    {{end}}
+                </ul>
+                {{else}}
+                <p>Tes résultats apparaîtront ici après ta première recherche réussie.</p>
+                {{end}}
+            </section>
+        </div>
+
+        <section class="missions" aria-label="Missions">
+            <a class="mission" href="/search">
+                <span class="mission-icon" aria-hidden="true">探</span>
+                <h3>Scanner</h3>
+                <p>Envoie une capture et découvre de quel anime elle vient.</p>
+            </a>
+            <a class="mission" href="/collection">
+                <span class="mission-icon" aria-hidden="true">蔵</span>
+                <h3>Collection</h3>
+                <p>Recherche, filtre et parcours des centaines d’animes.</p>
+            </a>
+            <a class="mission" href="/favorites">
+                <span class="mission-icon" aria-hidden="true">桜</span>
+                <h3>Favoris</h3>
+                <p>Garde tes animes préférés dans ta liste de favoris.</p>
+            </a>
         </section>
     </main>
 

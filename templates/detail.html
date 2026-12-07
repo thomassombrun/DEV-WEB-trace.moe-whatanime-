@@ -3,49 +3,69 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Détails de l’anime - trace.moe</title>
+    <title>Détails de l’anime - DataDex</title>
     <link rel="stylesheet" href="/static/css/style.css">
 </head>
-<body>
+<body class="page-collection">
     {{template "header" .}}
 
     <main>
+        <a class="back-link" href="/collection">← Retour à la collection</a>
+
         {{if .Error}}
             <h1>Détails de l’anime</h1>
             <p class="error">{{.Error}}</p>
         {{else}}
         {{with .Anime}}
-            <a href="/collection">← Retour à la collection</a>
-
             <div class="detail">
-                <img src="{{.CoverImage.Large}}" alt="Affiche de {{.DisplayTitle}}">
+                <div class="detail-cover rarity-{{.Format}}">
+                    <img src="{{.CoverImage.Large}}" alt="Affiche de {{.DisplayTitle}}">
+                </div>
 
-                <div>
+                <div class="detail-info">
+                    {{if .Format}}<p class="kicker">{{.Format}}</p>{{end}}
                     <h1>{{.DisplayTitle}}</h1>
-                    {{if .Title.Romaji}}<p>Romaji : {{.Title.Romaji}}</p>{{end}}
-                    {{if .Title.Native}}<p>Japonais : {{.Title.Native}}</p>{{end}}
+                    <p class="alt-titles">
+                        {{if .Title.Romaji}}{{.Title.Romaji}}{{end}}
+                        {{if .Title.Native}} · {{.Title.Native}}{{end}}
+                    </p>
 
-                    <ul>
-                        <li>Format : {{.Format}}</li>
-                        <li>Saison : {{if .SeasonYear}}{{.Season}} {{.SeasonYear}}{{else}}inconnue{{end}}</li>
-                        <li>Statut : {{.Status}}</li>
-                        <li>Épisodes : {{if .Episodes}}{{.Episodes}}{{else}}inconnu{{end}}</li>
-                        <li>Durée d’un épisode : {{if .Duration}}{{.Duration}} min{{else}}inconnue{{end}}</li>
-                        <li>Genres : {{range $i, $g := .Genres}}{{if $i}}, {{end}}{{$g}}{{end}}</li>
-                        <li>Studios : {{range $i, $s := .Studios.Edges}}{{if $i}}, {{end}}{{$s.Node.Name}}{{end}}</li>
+                    <ul class="stats">
+                        <li class="stat"><span class="stat-label">Saison</span><span class="stat-value">{{if .SeasonYear}}{{.Season}} {{.SeasonYear}}{{else}}???{{end}}</span></li>
+                        <li class="stat"><span class="stat-label">Statut</span><span class="stat-value">{{if .Status}}{{.Status}}{{else}}???{{end}}</span></li>
+                        <li class="stat"><span class="stat-label">Épisodes</span><span class="stat-value">{{if .Episodes}}{{.Episodes}}{{else}}???{{end}}</span></li>
+                        <li class="stat"><span class="stat-label">Durée / ép.</span><span class="stat-value">{{if .Duration}}{{.Duration}} min{{else}}???{{end}}</span></li>
                     </ul>
 
-                    {{if .Synonyms}}
-                    <p>Autres titres : {{range $i, $s := .Synonyms}}{{if $i}}, {{end}}{{$s}}{{end}}</p>
+                    {{if .Genres}}
+                    <section class="detail-section">
+                        <h2>Genres</h2>
+                        <ul class="tags">{{range .Genres}}<li class="tag">{{.}}</li>{{end}}</ul>
+                    </section>
                     {{end}}
 
-                    {{if .SiteURL}}<p><a href="{{.SiteURL}}" target="_blank" rel="noopener">Voir sur AniList</a></p>{{end}}
+                    {{if .Studios.Edges}}
+                    <section class="detail-section">
+                        <h2>Studios</h2>
+                        <ul class="tags">{{range .Studios.Edges}}<li class="tag">{{.Node.Name}}</li>{{end}}</ul>
+                    </section>
+                    {{end}}
 
-                    <form action="/favorites/add" method="post">
-                        <input type="hidden" name="anilist_id" value="{{.ID}}">
-                        <input type="hidden" name="title" value="{{.DisplayTitle}}">
-                        <button type="submit">Ajouter aux favoris</button>
-                    </form>
+                    {{if .Synonyms}}
+                    <section class="detail-section">
+                        <h2>Autres titres</h2>
+                        <ul class="tags">{{range .Synonyms}}<li class="tag">{{.}}</li>{{end}}</ul>
+                    </section>
+                    {{end}}
+
+                    <div class="detail-actions">
+                        <form action="/favorites/add" method="post">
+                            <input type="hidden" name="anilist_id" value="{{.ID}}">
+                            <input type="hidden" name="title" value="{{.DisplayTitle}}">
+                            <button type="submit" class="btn-primary">✿ Ajouter aux favoris</button>
+                        </form>
+                        {{if .SiteURL}}<a class="btn" href="{{.SiteURL}}" target="_blank" rel="noopener">Voir sur AniList ↗</a>{{end}}
+                    </div>
                 </div>
             </div>
         {{end}}

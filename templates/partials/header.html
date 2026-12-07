@@ -1,11 +1,16 @@
 {{define "header"}}
-<header>
-    <nav>
-        <a href="/">Accueil</a>
-        <a href="/collection">Collection</a>
-        <a href="/search">Recherche</a>
-        <a href="/favorites">Favoris</a>
-        <a href="/about">À propos</a>
+<div class="sakura" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<header class="site-header">
+    <a class="logo" href="/" aria-label="DataDex, accueil">
+        <span class="logo-main">DATADEX</span>
+        <span class="logo-jp" aria-hidden="true">データデックス</span>
+    </a>
+    <nav aria-label="Navigation principale">
+        <a class="nav-home" href="/"><span class="nav-icon" aria-hidden="true">門</span>Accueil</a>
+        <a class="nav-collection" href="/collection"><span class="nav-icon" aria-hidden="true">蔵</span>Collection</a>
+        <a class="nav-search" href="/search"><span class="nav-icon" aria-hidden="true">探</span>Recherche</a>
+        <a class="nav-favorites" href="/favorites"><span class="nav-icon" aria-hidden="true">桜</span>Favoris</a>
+        <a class="nav-about" href="/about"><span class="nav-icon" aria-hidden="true">話</span>À propos</a>
     </nav>
 </header>
 {{end}}

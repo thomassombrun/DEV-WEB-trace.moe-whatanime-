@@ -3,28 +3,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Favoris - trace.moe</title>
+    <title>Favoris - DataDex</title>
     <link rel="stylesheet" href="/static/css/style.css">
 </head>
-<body>
+<body class="page-favorites">
     {{template "header" .}}
 
     <main>
-        <h1>Favoris</h1>
+        <div class="page-head">
+            <p class="kicker">お気に入り</p>
+            <h1>Favoris</h1>
+            <p class="subtitle">Ta sélection d’animes préférés. Retire ceux dont tu ne veux plus.</p>
+        </div>
+
         {{if .}}
-        <ul>
-            {{range .}}
-            <li>
-                {{.Title}}
-                <form action="/favorites/delete" method="post" style="display: inline;">
+        <p class="result-count"><strong>{{len .}}</strong> animes en favoris</p>
+        <ul class="inventory">
+            {{range $i, $fav := .}}
+            <li class="slot" style="--i: {{$i}}">
+                <span class="slot-title">{{.Title}}</span>
+                <form action="/favorites/delete" method="post">
                     <input type="hidden" name="anilist_id" value="{{.AniListID}}">
-                    <button type="submit" aria-label="Retirer {{.Title}} des favoris">Retirer</button>
+                    <button type="submit" class="btn-danger" aria-label="Retirer {{.Title}} des favoris">✕ Retirer</button>
                 </form>
             </li>
             {{end}}
         </ul>
         {{else}}
-        <p>Aucun anime en favoris.</p>
+        <div class="panel empty-state">
+            <h2 class="panel-title">Aucun favori</h2>
+            <p>Aucun anime en favoris pour l’instant. Promène-toi dans la collection pour en cueillir !</p>
+            <a class="btn btn-primary" href="/collection">Explorer la collection</a>
+        </div>
         {{end}}
     </main>
 
