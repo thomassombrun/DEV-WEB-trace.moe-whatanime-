@@ -3,6 +3,7 @@ package handlers
 import (
 	"fmt"
 	"net/http"
+	"strings"
 
 	"trace.moe-whatanime/library"
 	"trace.moe-whatanime/models"
@@ -10,6 +11,7 @@ import (
 
 type CollectionData struct {
 	Animes []models.Anime
+	Query  string
 	Error  string
 }
 
@@ -24,6 +26,7 @@ func Collection(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	data.Animes = animes
+	data.Query = strings.TrimSpace(r.URL.Query().Get("q"))
+	data.Animes = library.SearchAnimes(animes, data.Query)
 	renderPage(w, "collection.html", http.StatusOK, data)
 }

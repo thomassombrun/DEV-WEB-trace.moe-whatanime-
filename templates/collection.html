@@ -12,10 +12,20 @@
     <main>
         <h1>Collection</h1>
 
+        <form action="/collection" method="get" class="search-bar">
+            <label for="q">Rechercher un titre ou un studio</label>
+            <input type="search" id="q" name="q" value="{{.Query}}" placeholder="ex : Naruto, Pierrot…">
+            <button type="submit">Rechercher</button>
+        </form>
+
         {{if .Error}}
             <p class="error">{{.Error}}</p>
         {{else}}
-            <p>{{len .Animes}} animes</p>
+            {{if .Animes}}
+                <p>{{len .Animes}} animes</p>
+            {{else}}
+                <p>Aucun anime ne correspond à « {{.Query}} ».</p>
+            {{end}}
 
             <div class="cards">
                 {{range .Animes}}

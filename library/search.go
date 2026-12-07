@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"strings"
 
 	"trace.moe-whatanime/api"
 	"trace.moe-whatanime/models"
@@ -60,4 +61,38 @@ func SearchImage(ctx context.Context, image []byte) (*models.SceneMatch, error) 
 		SimilarityPercent: best.Similarity * 100,
 		ImageURL:          best.Image,
 	}, nil
+}
+
+func SearchAnimes(animes []models.Anime, query string) []models.Anime {
+	query = strings.ToLower(strings.TrimSpace(query))
+	if query == "" {
+		return animes
+	}
+
+	var results []models.Anime
+	for _, anime := range animes {
+		if matchesTitle(anime, query) || matchesStudio(anime, query) {
+			results = append(results, anime)
+		}
+	}
+	return results
+}
+
+func matchesTitle(anime models.Anime, query string) bool {
+	titles := []string{anime.Title.English, anime.Title.Romaji, anime.Title.Native}
+	for _, title := range titles {
+		if strings.Contains(strings.ToLower(title), query) {
+			return true
+		}
+	}
+	return false
+}
+
+func matchesStudio(anime models.Anime, query string) bool {
+	for _, edge := range anime.Studios.Edges {
+		if strings.Contains(strings.ToLower(edge.Node.Name), query) {
+			return true
+		}
+	}
+	return false
 }
