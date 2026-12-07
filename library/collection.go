@@ -43,3 +43,16 @@ func GetCollection() ([]models.Anime, error) {
 	collectionCache = animes
 	return animes, nil
 }
+
+func FindAnime(id int) (models.Anime, bool, error) {
+	animes, err := GetCollection()
+	if err != nil {
+		return models.Anime{}, false, err
+	}
+	for _, anime := range animes {
+		if anime.ID == id {
+			return anime, true, nil
+		}
+	}
+	return models.Anime{}, false, nil
+}

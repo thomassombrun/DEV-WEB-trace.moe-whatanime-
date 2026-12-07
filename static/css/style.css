@@ -196,3 +196,14 @@ footer p {
     width: 100%;
     border-radius: 8px;
 }
+
+.detail {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.detail img {
+    max-width: 300px;
+    border-radius: 8px;
+}

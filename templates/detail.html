@@ -10,7 +10,46 @@
     {{template "header" .}}
 
     <main>
-        <h1>Détails de l’anime</h1>
+        {{if .Error}}
+            <h1>Détails de l’anime</h1>
+            <p class="error">{{.Error}}</p>
+        {{else}}
+        {{with .Anime}}
+            <a href="/collection">← Retour à la collection</a>
+
+            <div class="detail">
+                <img src="{{.CoverImage.Large}}" alt="Affiche de {{.DisplayTitle}}">
+
+                <div>
+                    <h1>{{.DisplayTitle}}</h1>
+                    {{if .Title.Romaji}}<p>Romaji : {{.Title.Romaji}}</p>{{end}}
+                    {{if .Title.Native}}<p>Japonais : {{.Title.Native}}</p>{{end}}
+
+                    <ul>
+                        <li>Format : {{.Format}}</li>
+                        <li>Saison : {{if .SeasonYear}}{{.Season}} {{.SeasonYear}}{{else}}inconnue{{end}}</li>
+                        <li>Statut : {{.Status}}</li>
+                        <li>Épisodes : {{if .Episodes}}{{.Episodes}}{{else}}inconnu{{end}}</li>
+                        <li>Durée d’un épisode : {{if .Duration}}{{.Duration}} min{{else}}inconnue{{end}}</li>
+                        <li>Genres : {{range $i, $g := .Genres}}{{if $i}}, {{end}}{{$g}}{{end}}</li>
+                        <li>Studios : {{range $i, $s := .Studios.Edges}}{{if $i}}, {{end}}{{$s.Node.Name}}{{end}}</li>
+                    </ul>
+
+                    {{if .Synonyms}}
+                    <p>Autres titres : {{range $i, $s := .Synonyms}}{{if $i}}, {{end}}{{$s}}{{end}}</p>
+                    {{end}}
+
+                    {{if .SiteURL}}<p><a href="{{.SiteURL}}" target="_blank" rel="noopener">Voir sur AniList</a></p>{{end}}
+
+                    <form action="/favorites/add" method="post">
+                        <input type="hidden" name="anilist_id" value="{{.ID}}">
+                        <input type="hidden" name="title" value="{{.DisplayTitle}}">
+                        <button type="submit">Ajouter aux favoris</button>
+                    </form>
+                </div>
+            </div>
+        {{end}}
+        {{end}}
     </main>
 
     {{template "footer" .}}
