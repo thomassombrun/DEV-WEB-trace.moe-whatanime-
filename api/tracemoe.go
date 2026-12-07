@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
+	"net/url"
 	"time"
 
 	"trace.moe-whatanime/models"
@@ -73,4 +74,26 @@ func SearchScenes(ctx context.Context, image []byte) ([]SearchResult, error) {
 		return nil, fmt.Errorf("erreur trace.moe : %s", data.Error)
 	}
 	return data.Result, nil
+}
+
+func GetAnilist(query string) ([]models.AnilistResult, error) {
+	endpoint := baseURL + "/anilist?q=" + url.QueryEscape(query)
+
+	resp, err := client.Get(endpoint)
+	if err != nil {
+		return nil, fmt.Errorf("API injoignable : %w", err)
+	}
+	defer resp.Body.Close()
+
+	if resp.StatusCode != http.StatusOK {
+		return nil, fmt.Errorf("API a répondu avec le code %d", resp.StatusCode)
+	}
+
+	var results []models.AnilistResult
+	err = json.NewDecoder(resp.Body).Decode(&results)
+	if err != nil {
+		return nil, fmt.Errorf("reponse JSON invalide : %w", err)
+	}
+
+	return results, nil
 }
