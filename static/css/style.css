@@ -93,6 +93,25 @@ main p {
     margin-inline: auto;
 }
 
+.recent-searches {
+    max-width: 32rem;
+    margin: 2rem auto 0;
+    padding: 1rem 1.25rem;
+    border: 1px solid #d5d9de;
+    border-radius: 6px;
+    background: #fff;
+    text-align: left;
+}
+
+.recent-searches h2 {
+    margin-block: 0 0.5rem;
+}
+
+.recent-searches p,
+.recent-searches ul {
+    margin-block: 0;
+}
+
 form[enctype="multipart/form-data"] {
     display: flex;
     flex-wrap: wrap;

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Recherche - trace.moe</title>
     <link rel="stylesheet" href="/static/css/style.css">
+    {{if .Result}}<script src="/static/js/recent-searches.js" defer></script>{{end}}
 </head>
 <body>
     {{template "header" .}}
@@ -22,7 +23,7 @@
         {{end}}
 
         {{with .Result}}
-        <h2>{{.Title}}</h2>
+        <h2 id="search-result-title" data-episode="{{.Episode}}" data-from="{{.From}}">{{.Title}}</h2>
         {{if .Episode}}<p>Épisode {{.Episode}}</p>{{end}}
         <p>Scène de {{printf "%.1f" .From}} s à {{printf "%.1f" .To}} s</p>
         <p>Similarité {{printf "%.1f" .SimilarityPercent}} %</p>
