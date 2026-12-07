@@ -63,6 +63,7 @@ func searchImage(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	saveRecentSearch(w, r, result)
 	renderPage(w, "search.html", http.StatusOK, SearchData{
 		Result:      result,
 		ImageType:   imageType,

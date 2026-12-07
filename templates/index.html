@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Accueil - DataDex</title>
     <link rel="stylesheet" href="/static/css/style.css">
-    <script src="/static/js/recent-searches.js" defer></script>
 </head>
 <body>
     {{template "header" .}}
@@ -20,10 +19,17 @@
         {{else}}
             <p><small>Recherches utilisées : {{.Quota.QuotaUsed}} / {{.Quota.Quota}}</small></p>
         {{end}}
-        <section class="recent-searches" aria-labelledby="recent-searches-title" hidden>
+        <section class="recent-searches" aria-labelledby="recent-searches-title">
             <h2 id="recent-searches-title">Recherches récentes</h2>
-            <p id="recent-searches-empty">Tes résultats apparaîtront ici après ta première recherche réussie.</p>
-            <ul id="recent-searches-list" hidden></ul>
+            {{if .RecentSearches}}
+            <ul>
+                {{range .RecentSearches}}
+                <li><strong>{{.Title}}</strong>{{if .Episode}} · Épisode {{.Episode}}{{end}} · Scène à {{.SceneTime}} s</li>
+                {{end}}
+            </ul>
+            {{else}}
+            <p>Tes résultats apparaîtront ici après ta première recherche réussie.</p>
+            {{end}}
         </section>
     </main>
 
