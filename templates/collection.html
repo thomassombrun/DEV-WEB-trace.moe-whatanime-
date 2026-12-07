@@ -11,6 +11,28 @@
 
     <main>
         <h1>Collection</h1>
+
+        {{if .Error}}
+            <p class="error">{{.Error}}</p>
+        {{else}}
+            <p>{{len .Animes}} animes</p>
+
+            <div class="cards">
+                {{range .Animes}}
+                <article class="card">
+                    <a href="/anime/{{.ID}}">
+                        <img src="{{.CoverImage.Medium}}" alt="Affiche de {{.DisplayTitle}}">
+                        <h2>{{.DisplayTitle}}</h2>
+                    </a>
+                    <p>
+                        {{.Format}}
+                        {{if .SeasonYear}} · {{.SeasonYear}}{{end}}
+                    </p>
+                    <p>{{range $i, $genre := .Genres}}{{if $i}}, {{end}}{{$genre}}{{end}}</p>
+                </article>
+                {{end}}
+            </div>
+        {{end}}
     </main>
 
     {{template "footer" .}}

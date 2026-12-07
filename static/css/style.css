@@ -185,3 +185,14 @@ footer p {
     color: #505963;
     font-size: 0.875rem;
 }
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1rem;
+}
+
+.card img {
+    width: 100%;
+    border-radius: 8px;
+}
