@@ -232,3 +232,22 @@ footer p {
 .search-bar {
     column-gap: 1.2rem;
 }
+
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 2rem 0;
+}
+
+.pagination a,
+.pagination .current {
+    padding: 0.3rem 0.7rem;
+    border-radius: 6px;
+}
+
+.pagination .current {
+    font-weight: bold;
+    border: 1px solid currentColor;
+}
